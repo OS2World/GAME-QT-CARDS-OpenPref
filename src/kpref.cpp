@@ -21,7 +21,7 @@
  */
 
 #include <QApplication>
-#include <QDesktopWidget>
+#include <QScreen>
 #include <QMouseEvent>
 #include <QMainWindow>
 #include <QSettings>
@@ -68,8 +68,8 @@ Kpref::Kpref () {
   setStatusBar(HintBar);
   HintBar->setFixedHeight(HINTBAR_MAX_HEIGHT);
   
-  QDesktopWidget *desk = QApplication::desktop();
-  QRect dims(desk->availableGeometry(this));
+
+  QRect dims(screen()->availableGeometry());
   int w = dims.width()-60;
   //w = 528*2;
   int h = dims.height()-120;
@@ -371,7 +371,7 @@ void Kpref::loadOptions () {
   optDealAnim = st.value("animdeal", true).toBool();
   optTakeAnim = st.value("animtake", true).toBool();
   #ifndef WIN32	// May be #ifdef POSIX?
-  	optHumanName = st.value("humanname", getenv("USER")).toString();
+  	optHumanName = st.value("humanname", QString::fromLocal8Bit(qgetenv("USER"))).toString();
   #else
   	optHumanName = st.value("humanname", "").toString();
   #endif

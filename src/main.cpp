@@ -20,10 +20,10 @@
  *      http://www.gnu.org/licenses 
  */
 
+#include "os2keys.h"
 #include <time.h>
 
 #include <QApplication>
-#include <QTextCodec>
 
 #include <QLocale>
 #include <QTranslator>
@@ -66,9 +66,10 @@ int main (int argc, char *argv[]) {
 	}
   }
 
-  qsrand((unsigned)time(0));
+  srand((unsigned)time(0));
 
   QApplication a(argc, argv);
+  new Os2Keys(&a);
   QString translationCode = QLocale::system().name();
   QString qtFilename = QString(i18n_PATH) + "/openpref_" + translationCode + ".qm";
   QTranslator qtTranslator(0);

@@ -22,7 +22,7 @@
 
 #include <QDebug>
 
-#include <QTime>
+#include <QElapsedTimer>
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -122,7 +122,7 @@ static tHand xHands[3];
 static int xCardsLeft;
 static int xDeskFaces[3], xDeskSuits[3];
 //static int lastMoveF, lastMoveS;
-static QTime stTime;
+static QElapsedTimer stTime;
 
 
 //#define ABDEBUG
@@ -648,7 +648,7 @@ Card *CheatPlayer::moveSelectCard (Card *lMove, Card *rMove, Player *aLeftPlayer
   }
 */
 
-  stTime = QTime::currentTime();
+  stTime.start();
   stTime.start();
   abcPrune(turn, me, -666, 666, 666, &a, &b, &c, &move);
 

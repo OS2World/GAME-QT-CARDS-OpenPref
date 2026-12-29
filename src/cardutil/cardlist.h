@@ -77,7 +77,7 @@ public:
   inline void removeAt (int idx) { if (idx >= 0 && idx < mList.size()) mList[idx] = 0; }
   inline void remove (Card *c) { removeAt(mList.indexOf(c)); }
   inline int insert (Card *c) {
-    int idx = mList.indexOf(0);
+    int idx = mList.indexOf(static_cast<Card *>(nullptr));
     if (idx < 0) {
       idx = mList.size();
       mList << c;

@@ -109,7 +109,7 @@ const QString &sGameName (eGameBid game) {
 void PrefDesktop::internalInit () {
   mCardsOnDesk[0] = mCardsOnDesk[1] = mCardsOnDesk[2] = mCardsOnDesk[3] = mFirstCard = mSecondCard = mThirdCard=0;
 
-  nCurrentStart.nValue = nCurrentMove.nValue = (qrand()%3)+1;
+  nCurrentStart.nValue = nCurrentMove.nValue = (rand()%3)+1;
   nCurrentStart.nMin = nCurrentMove.nMin = 1;
   nCurrentStart.nMax = nCurrentMove.nMax = 3;
 

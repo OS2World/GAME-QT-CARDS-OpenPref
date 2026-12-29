@@ -80,13 +80,13 @@ bool DeskView::loadCards () {
   for (int face = 7; face <= 14; face++) {
     for (int suit = 1; suit <= 4; suit++) {
       QString fname, resname;
-      resname.sprintf("%i%i", face, suit);
-      fname.sprintf(QString(":/pics/cards/"+deckPath+"%i%i.png").toAscii(), face, suit);
+      resname = QString::asprintf("%i%i", face, suit);
+      fname = QString(":/pics/cards/" + deckPath + "%1%2.png").arg(face).arg(suit);
       cardI[resname] = new QImage(fname);
       // build highlighted image
       QImage *im = new QImage(fname);
       yellowize(im);
-      resname.sprintf("q%i%i", face, suit);
+      resname = QString::asprintf("q%i%i", face, suit);
       cardI[resname] = im;
     }
   }
@@ -97,7 +97,7 @@ bool DeskView::loadCards () {
   for (int f = 6; f <= 10; f++) {
     for (int s = 1; s <= 5; s++) {
       QString fname;
-      fname.sprintf(":/pics/bids/s%i%i.png", f, s);
+      fname = QString::asprintf(":/pics/bids/s%i%i.png", f, s);
       bidIcons[f*10+s] = new QImage(fname);
     }
   }

@@ -116,7 +116,7 @@ void CardList::mySort () {
           r = (cf->suit())-(cc->suit());
           if (!r) r = (cc->face())-(cf->face());
         } else if (!cf) r = 1; // so nulls will go down
-        if (r > 0) mList.swap(f, c);
+        if (r > 0) mList.swapItemsAt(f, c);
       } else {
         // both empty
       }
@@ -278,7 +278,7 @@ void CardList::shuffle () {
   }
   // Fisher-Yates shuffler
   for (int f = mList.size()-1; f >= 0; f--) {
-    int n = (qrand()/256)%(f+1); // 0<=n<=f
-    mList.swap(f, n);
+    int n = (rand()/256)%(f+1); // 0<=n<=f
+    mList.swapItemsAt(f, n);
   }
 }

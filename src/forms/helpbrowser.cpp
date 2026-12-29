@@ -20,7 +20,7 @@
  *      http://www.gnu.org/licenses 
  */
 
-#include <QDesktopWidget>
+#include <QScreen>
 #include <QDialog>
 
 #include "helpbrowser.h"
@@ -41,8 +41,7 @@ void HelpBrowser::showEvent (QShowEvent *event) {
     x = dims.left()+(dims.width()-width())/2;
     y = dims.top()+(dims.height()-height())/2;
   } else {
-    QDesktopWidget *desk = QApplication::desktop();
-    QRect dims(desk->availableGeometry(this));
+    QRect dims(screen()->availableGeometry());
     x = dims.left()+(dims.width()-width())/2;
     y = dims.top()+(dims.height()-height())/2;
   }

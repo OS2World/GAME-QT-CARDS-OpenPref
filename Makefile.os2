@@ -1,0 +1,120 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Isrc -Isrc\cardutil -Isrc\desk -Isrc\forms -Isrc\logic -Isrc\score -Isrc\util -DLOCAL
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = kpref.obj prfconst.obj main.obj baser.obj debug.obj ncounter.obj card.obj cardlist.obj optform.obj newgameform.obj helpbrowser.obj formbid.obj qbidbutton.obj plscore.obj player.obj human.obj aiplayer.obj aialphabeta.obj desktop.obj deskview.obj moc_kpref.obj moc_main.obj moc_optform.obj moc_newgameform.obj moc_helpbrowser.obj moc_formbid.obj moc_qbidbutton.obj moc_desktop.obj moc_deskview.obj qrc_gfx.obj
+
+openpref.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent openpref_ru.ts -qm openpref_ru.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+kpref.obj: src/kpref.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src/kpref.cpp
+
+prfconst.obj: src/prfconst.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src/prfconst.cpp
+
+main.obj: src/main.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src/main.cpp
+
+baser.obj: src\util/baser.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\util/baser.cpp
+
+debug.obj: src\util/debug.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\util/debug.cpp
+
+ncounter.obj: src\util/ncounter.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\util/ncounter.cpp
+
+card.obj: src\cardutil/card.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\cardutil/card.cpp
+
+cardlist.obj: src\cardutil/cardlist.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\cardutil/cardlist.cpp
+
+optform.obj: src\forms/optform.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\forms/optform.cpp
+
+newgameform.obj: src\forms/newgameform.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\forms/newgameform.cpp
+
+helpbrowser.obj: src\forms/helpbrowser.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\forms/helpbrowser.cpp
+
+formbid.obj: src\forms/formbid.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\forms/formbid.cpp
+
+qbidbutton.obj: src\forms/qbidbutton.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\forms/qbidbutton.cpp
+
+plscore.obj: src\score/plscore.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\score/plscore.cpp
+
+player.obj: src\logic/player.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\logic/player.cpp
+
+human.obj: src\logic/human.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\logic/human.cpp
+
+aiplayer.obj: src\logic/aiplayer.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\logic/aiplayer.cpp
+
+aialphabeta.obj: src\logic/aialphabeta.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\logic/aialphabeta.cpp
+
+desktop.obj: src\desk/desktop.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\desk/desktop.cpp
+
+deskview.obj: src\desk/deskview.cpp ui_optform.h ui_newgameform.h ui_helpbrowser.h
+	g++ $(CXXFLAGS) -c -o $@ src\desk/deskview.cpp
+
+moc_kpref.cpp: src/kpref.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_main.cpp: src/main.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_optform.cpp: src\forms/optform.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_newgameform.cpp: src\forms/newgameform.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_helpbrowser.cpp: src\forms/helpbrowser.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_formbid.cpp: src\forms/formbid.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_qbidbutton.cpp: src\forms/qbidbutton.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_desktop.cpp: src\desk/desktop.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_deskview.cpp: src\desk/deskview.h
+	$(QT)/bin/moc.exe $< -o $@
+
+ui_optform.h: src/ui/optform.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_newgameform.h: src/ui/newgameform.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_helpbrowser.h: src/ui/helpbrowser.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_gfx.cpp: gfx.qrc qm
+	$(QT)/bin/rcc.exe -name gfx gfx.qrc -o $@

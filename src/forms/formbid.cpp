@@ -21,7 +21,7 @@
  */
 
 #include <QApplication>
-#include <QDesktopWidget>
+#include <QScreen>
 #include <QMessageBox>
 #include <QObject>
 #include <QToolTip>
@@ -54,8 +54,7 @@ void FormBid::showEvent (QShowEvent *event) {
     x = dims.left()+(dims.width()-width())/2;
     y = dims.top()+(dims.height()-height())/2;
   } else {
-    QDesktopWidget *desk = QApplication::desktop();
-    QRect dims(desk->availableGeometry(this));
+    QRect dims(screen()->availableGeometry());
     x = dims.left()+(dims.width()-width())/2;
     y = dims.top()+(dims.height()-height())/2;
   }
@@ -91,7 +90,7 @@ void FormBid::onBidClick () {
 
 QList<QPushButton *> FormBid::buttonList () {
   QList<QPushButton *> res;
-  QList<QWidget *> wList = qFindChildren<QWidget *>(this);
+  QList<QWidget *> wList = findChildren<QWidget *>();
   foreach (QWidget *widget, wList) {
     QPushButton *b = dynamic_cast<QPushButton *>(widget);
     if (b) res << b;
@@ -102,7 +101,7 @@ QList<QPushButton *> FormBid::buttonList () {
 
 QList<QBidButton *> FormBid::bidButtonList () {
   QList<QBidButton *> res;
-  QList<QWidget *> wList = qFindChildren<QWidget *>(this);
+  QList<QWidget *> wList = findChildren<QWidget *>();
   foreach (QWidget *widget, wList) {
     QBidButton *b = dynamic_cast<QBidButton *>(widget);
     if (b) res << b;

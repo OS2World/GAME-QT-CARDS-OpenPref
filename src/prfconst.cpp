@@ -34,7 +34,7 @@ bool optWhistGreedy = true;
 int optMaxPool = 10;
 eGameBid gCurrentGame;
 #ifndef WIN32	// May be #ifdef POSIX?
-	QString optHumanName = getenv("USER");
+	QString optHumanName = QString::fromLocal8Bit(qgetenv("USER"));
 #else
 	QString optHumanName = "";
 #endif
